@@ -1,0 +1,204 @@
+/* ========== LAYOUT HALAMAN (prefix dkd-) ========== */
+.dkd-page {
+  padding: 40px 60px;
+  background-color: #f3f4f6;
+  min-height: 100vh;
+}
+
+.dkd-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 32px;
+  color: #111827;
+}
+
+.dkd-subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 30px 0 15px;
+  color: #1f2937;
+}
+
+.dkd-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 20px;
+}
+
+.dkd-form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.dkd-form-row label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+.dkd-form-row input,
+.dkd-form-row select {
+  padding: 10px 14px;
+  font-size: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+/* ========== LIST DOKUMEN ========== */
+.dkd-doc-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.dkd-doc-list li {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #111827;
+}
+
+.dkd-status-draft { color: #d97706; font-weight: 500; }     /* orange */
+.dkd-status-submitted { color: #2563eb; font-weight: 500; } /* blue   */
+.dkd-status-verified { color: #16a34a; font-weight: 500; }  /* green  */
+
+/* ========== BUTTONS (shared) ========== */
+.dkd-btn {
+  --dkd-btn-h: 44px;
+  height: var(--dkd-btn-h);
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform .04s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  user-select: none;
+}
+
+.dkd-btn:active { transform: translateY(1px); }
+.dkd-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+/* Variants */
+.dkd-btn--primary {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, .25);
+}
+.dkd-btn--primary:hover { filter: brightness(1.05); }
+.dkd-btn--primary:disabled { opacity: .6; cursor: not-allowed; box-shadow: none; }
+
+.dkd-btn--success {
+  background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+  color: #0b3b2b;
+  box-shadow: 0 6px 14px rgba(16, 185, 129, .24);
+}
+.dkd-btn--success:hover { filter: brightness(1.05); }
+
+.dkd-btn--danger {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  box-shadow: 0 6px 14px rgba(239, 68, 68, .22);
+}
+.dkd-btn--danger:hover { background: #dc2626; }
+
+.dkd-btn--ghost {
+  background: #f8fafc;
+  color: #1f2937;
+  border-color: #e5e7eb;
+  border-width: 1px;
+  border-style: solid;
+}
+.dkd-btn--ghost:hover {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #1e3a8a;
+}
+
+/* Icon-only circle */
+.dkd-btn--icon {
+  width: var(--dkd-btn-h);
+  padding: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #1e3a8a;
+  color: #1e3a8a;
+  font-size: 22px;
+  line-height: 1;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(30, 58, 138, .12);
+}
+.dkd-btn--icon:hover { background: #eef2ff; }
+
+/* ========== ACTION BAR (sticky) ========== */
+.dkd-actionbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+
+  background: #f3f4f6;
+
+}
+
+.dkd-sticky {
+  position: sticky;
+  bottom: 16px;
+  z-index: 20;
+}
+
+.dkd-actionbar__left,
+.dkd-actionbar__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dkd-actionbar__right { justify-content: flex-end; }
+.dkd-actionbar__center { display: flex; justify-content: center; }
+
+/* ========== LOADING TEXT ========== */
+.dkd-loading-text {
+  text-align: center;
+  font-size: 16px;
+  padding: 40px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .dkd-form-grid { grid-template-columns: 1fr; }
+  .dkd-page { padding: 20px; }
+
+  .dkd-actionbar {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+  .dkd-actionbar__left,
+  .dkd-actionbar__right {
+    justify-content: stretch;
+  }
+  .dkd-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .dkd-btn--icon {
+    width: 44px;
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,254 @@
+/* =========================
+   LAYOUT DASAR
+   ========================= */
+.op-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background: #f9fafb;
+  min-height: 100vh;
+}
+
+.op-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.op-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.op-badge {
+  background: #2563eb;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.op-searchbar {
+  display: flex;
+  gap: 8px;
+}
+
+.op-input {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  min-width: 220px;
+}
+
+/* =========================
+   LAYOUT BODY
+   ========================= */
+.op-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+}
+
+/* =========================
+   SIDEBAR LIST
+   ========================= */
+.op-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.op-card {
+  text-align: left;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.op-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.1);
+}
+
+.op-card.is-active {
+  border-color: #2563eb;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.2);
+}
+
+.op-card__title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.op-card__meta {
+  font-size: 12px;
+  color: #4b5563;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.op-card__footer {
+  margin-top: 6px;
+}
+
+/* =========================
+   DETAIL PANEL
+   ========================= */
+.op-detail {
+  background: transparent;
+}
+
+.op-detail-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.op-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.op-detail-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.op-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 32px;
+}
+
+.op-detail-grid label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.op-detail-grid p {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+}
+
+/* =========================
+   CATATAN BOX
+   ========================= */
+.op-catatan-box {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #991b1b;
+  font-size: 14px;
+}
+
+/* =========================
+   ACTION BUTTONS
+   ========================= */
+.op-actionbar {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.op-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.op-btn--primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.op-btn--primary:hover {
+  background: #1d4ed8;
+}
+
+.op-btn--success {
+  background: #22c55e;
+  color: #fff;
+}
+
+.op-btn--success:hover {
+  background: #16a34a;
+}
+
+.op-btn--danger {
+  background: #ef4444;
+  color: #fff;
+}
+
+.op-btn--danger:hover {
+  background: #dc2626;
+}
+
+/* =========================
+   STATUS CHIP
+   ========================= */
+.op-chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.op-chip--success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.op-chip--warn {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.op-chip--danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.op-chip--default {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+/* =========================
+   EMPTY STATE
+   ========================= */
+.op-empty {
+  padding: 30px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+}

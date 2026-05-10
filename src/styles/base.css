@@ -1,0 +1,29 @@
+/* ===== Font Inter dari Google ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/* ===== Reset ringan & variabel ===== */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
+  color: #0f172a; /* slate-900 */
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root{
+  --blue: #1677ff;     /* tombol & accent */
+  --blue-600: #2563eb; /* teks biru kartu */
+  --text: #0f172a;
+  --muted: #6b7280;    /* slate-500 */
+  --border: #dbe3f1;   /* lembut */
+  --shadow: 0 12px 30px rgba(2, 53, 136, 0.08);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+}
+
+/* util kecil */
+.blue { color: var(--blue); }
+.strong { font-weight: 800; }

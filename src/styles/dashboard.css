@@ -1,0 +1,112 @@
+/* ===== Dashboard Layout ===== */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 32px;
+  font-family: 'Inter', sans-serif;
+  background: #f3f4f6; /* abu soft elegan */
+  min-height: 100vh;
+}
+
+/* ===== Greeting ===== */
+.greeting h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a; /* slate-900 */
+}
+.greeting p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #6b7280; /* slate-500 */
+}
+
+/* ===== Cards ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+}
+
+.card-icon {
+  font-size: 20px;
+  color: #374151; /* slate-700 */
+  background: #f3f4f6;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+}
+.card-title {
+  font-size: 13px;
+  color: #6b7280;
+}
+.card-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ===== Widgets ===== */
+.widgets {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.panel-head h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.panel-head .sub {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1080px) {
+  .widgets {
+    grid-template-columns: 1fr;
+  }
+}

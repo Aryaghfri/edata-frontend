@@ -1,0 +1,173 @@
+/* ===== Fullscreen / Full-bleed layout (mentok device) ===== */
+html, body { width: 100%; height: 100%; margin: 0; overflow-x: hidden; }
+
+/* titik acuan: top heading kanan = top stack kartu kiri */
+:root{
+  --topBrand: clamp(40px, 6vh, 72px);   /* jarak brand dari atas */
+  --alignTop: clamp(140px, 20vh, 220px);/* garis sejajar untuk judul & stack */
+}
+
+.login-shell{
+  width: 100%;
+  min-height: 100svh;
+  background: #ffffff;
+  padding: 0;
+  padding-left: max(0px, env(safe-area-inset-left));
+  padding-right: max(0px, env(safe-area-inset-right));
+}
+
+.login-container{
+  width: 100%;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr); /* kanan sedikit lebih lebar */
+}
+
+/* ===== Panel kiri (gradient + konten) ===== */
+.left{
+  background: linear-gradient(90deg, #e5eefb 0%, #ffffff 68%);
+  display: flex;
+}
+.left-inner{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+
+  /* top | right | bottom | left */
+  padding: var(--topBrand) clamp(36px, 6vw, 96px)
+           clamp(36px, 5vw, 84px) clamp(80px, 8vw, 140px);
+}
+
+/* Brand kiri atas */
+.brand{ display:flex; align-items:center; gap:12px; }
+.brand img{ width: clamp(44px, 3.2vw, 60px); height: auto; object-fit: contain; }
+.brand-text{ font-size: clamp(26px, 2.4vw, 36px); font-weight: 800; color: var(--blue); letter-spacing: .2px; }
+
+/* Stack kartu (overlap) — paskan dengan heading kanan via var(--alignTop) */
+.promo-stack{
+  position: relative;
+  width: clamp(360px, 36vw, 560px);
+  height: clamp(340px, 35vw, 520px);
+  margin-top: calc(var(--alignTop) - var(--topBrand)); /* inilah penyama tinggi */
+}
+
+/* Basis kartu */
+.promo-card{
+  position: absolute;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 18px 48px rgba(2,53,136,.10);
+  color: #2563eb;
+  font-weight: 700;
+  line-height: 1.25;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.promo-card span{ font-size: clamp(18px, 1.8vw, 28px); }
+.promo-card.outline{ background:#fff; border: 3px solid #1677ff; }
+
+/* Posisi & ukuran tiap kartu (disetel dari mockup) */
+.promo-card.c1{
+  width: clamp(280px, 26vw, 380px);
+  height: clamp(180px, 17vw, 230px);
+  top: 0; left: 0;
+}
+.promo-card.c2{
+  width: clamp(280px, 25vw, 360px);
+  height: clamp(180px, 17vw, 230px);
+  top: clamp(120px, 12vw, 200px);
+  left: clamp(160px, 14vw, 240px);
+}
+.promo-card.c3{
+  width: clamp(300px, 26vw, 380px);
+  height: clamp(140px, 13vw, 190px);
+  top: calc(clamp(270px, 24vw, 340px) + 16px);
+  left: clamp(16px, 2vw, 28px);
+}
+
+/* Caption kiri bawah */
+.left-caption{
+  margin-top: clamp(24px, 4vh, 40px);
+  font-size: clamp(22px, 2.2vw, 36px);
+  font-weight: 800;
+  color: #0b1220;
+  max-width: 560px;
+}
+
+/* ===== Panel kanan (form) ===== */
+.right{ display:flex; }
+:root { --rightNudge: 200px; } 
+.right-inner{
+  width: 100%;
+  display:flex; flex-direction:column; justify-content:flex-start;
+
+  /* heading start = garis sejajar */
+  padding: calc(var(--alignTop) + var(--rightNudge)) clamp(48px, 7vw, 120px)
+           clamp(36px, 5vw, 80px) clamp(24px, 5vw, 64px);
+  margin-left: auto;
+}
+
+.title{
+  margin: 0 0 6px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.3px;
+  font-size: clamp(44px, 4.6vw, 68px); /* besar seperti mockup */
+}
+.subtitle{ margin: 0 0 28px; color: var(--muted); font-size: clamp(14px, 1vw, 16px); }
+
+.form{ display:flex; flex-direction:column; gap:18px; max-width: clamp(540px, 46vw, 720px); }
+.field > span{ display:block; font-size:14px; margin:0 0 6px; color:#1f2937; }
+
+input{
+  width: 100%;
+  border: 2px solid #cfe0ff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  font-size: 15px;
+}
+input:focus{ border-color: #1677ff; box-shadow: 0 0 0 4px rgba(22,119,255,.15); }
+
+/* password + eye */
+.password{ position: relative; }
+.eye{
+  position:absolute; right:10px; top:50%; transform: translateY(-50%);
+  border:none; background:transparent; padding:4px 8px; font-size:16px;
+}
+
+/* tombol */
+.submit{
+  margin-top: 8px;
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 12px;
+  background: #1677ff;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .2px;
+  transition: transform .05s ease, filter .15s ease;
+}
+.submit:hover{ filter: brightness(.98); }
+.submit:active{ transform: translateY(1px); }
+
+/* ===== Tuning layar lebar ===== */
+@media (min-width: 1600px){
+  .right-inner{ padding-right: clamp(80px, 8vw, 140px); }
+}
+
+/* ===== Mobile / Tablet ===== */
+@media (max-width: 1080px){
+  .login-container{ grid-template-columns: 1fr; }
+  .left{ display:none; }
+  .right-inner{
+    padding: 32px 22px;
+    margin-left: 0;
+  }
+  .title{ font-size: clamp(28px, 7vw, 36px); }
+}
